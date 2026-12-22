@@ -30,9 +30,13 @@ msbuild projects/vs2019/projects.sln -t:rebuild -p:Configuration=Release -p:Plat
 ```
 
 Without `BRIG_GAME_DIR`, automatic installation is skipped and DLLs remain in the
-project output directories. Release packaging deliberately disables post-build
-installation. Select `steam_legacy` in Half-Life's Steam beta settings and run
-`hl.exe -game brig`.
+project output directories. When the client project is built with `BRIG_GAME_DIR`,
+its post-build step also copies `gamemenu.res`, `gameui_english.txt`, and
+`gameui_russian.txt` from `_folder/brig/resource` into the installed mod's
+`resource` directory. This keeps the GameUI button commands and both language
+catalogues in sync with the client DLL. Release packaging deliberately disables
+post-build installation. Select `steam_legacy` in Half-Life's Steam beta settings
+and run `hl.exe -game brig`.
 
 The original SDK notes below describe general SDK development. The old
 `halflife_updated/scripts/packager/CreatePackage.csx` referenced below is not the
