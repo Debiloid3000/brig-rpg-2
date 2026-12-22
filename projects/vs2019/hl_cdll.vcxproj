@@ -78,7 +78,10 @@
     <PostBuildEvent>
       <Command>cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(OutDir)" "cl_dlls" "$(TargetFileName)""
 cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(OutDir)" "cl_dlls" "$(TargetName).pdb""
-cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../network" "" "delta.lst""</Command>
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../network" "" "delta.lst""
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../_folder/brig/resource" "resource" "gamemenu.res""
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../_folder/brig/resource" "resource" "gameui_english.txt""
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../_folder/brig/resource" "resource" "gameui_russian.txt""</Command>
       <Message>Installing client files</Message>
     </PostBuildEvent>
   </ItemDefinitionGroup>
@@ -110,7 +113,10 @@ cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../network" "" "delt
     <PostBuildEvent>
       <Command>cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(OutDir)" "cl_dlls" "$(TargetFileName)""
 cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(OutDir)" "cl_dlls" "$(TargetName).pdb""
-cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../network" "" "delta.lst""</Command>
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../network" "" "delta.lst""
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../_folder/brig/resource" "resource" "gamemenu.res""
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../_folder/brig/resource" "resource" "gameui_english.txt""
+cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../_folder/brig/resource" "resource" "gameui_russian.txt""</Command>
       <Message>Installing client files</Message>
     </PostBuildEvent>
   </ItemDefinitionGroup>
