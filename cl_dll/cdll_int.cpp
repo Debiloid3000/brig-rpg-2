@@ -145,9 +145,6 @@ static bool CL_InitClient()
 		return false;
 	}
 
-	gEngfuncs.pfnAddCommand("brig_menu_play", BrigMenuPlayCommand);
-	gEngfuncs.pfnAddCommand("brig_menu_multiplayer", BrigMenuMultiplayerCommand);
-
 	// get tracker interface, if any
 	return true;
 }
@@ -207,6 +204,12 @@ void DLLEXPORT HUD_Init()
 	//	RecClHudInit();
 	InitInput();
 	gHUD.Init();
+
+	// Register GameMenu callbacks with the rest of the HUD/client commands.
+	// The GameUI main menu can invoke these while no map is running.
+	gEngfuncs.pfnAddCommand("brig_menu_play", BrigMenuPlayCommand);
+	gEngfuncs.pfnAddCommand("brig_menu_multiplayer", BrigMenuMultiplayerCommand);
+
 	Scheme_Init();
 }
 
